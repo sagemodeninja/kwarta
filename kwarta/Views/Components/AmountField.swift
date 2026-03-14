@@ -20,7 +20,7 @@ struct AmountField: View {
                     Image(systemName: "minus")
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(.primary)
-                        .frame(width: 36, height: 36)
+                        .frame(width: 32, height: 32)
                         .background(.ultraThinMaterial)
                         .clipShape(Circle())
                 }
@@ -31,9 +31,10 @@ struct AmountField: View {
                         Text(format(amount))
                         placeholder()
                     }
-                    .font(.system(size: 64, weight: .bold))
+                    .font(.system(size: 48, weight: .bold))
+                    .monospacedDigit()
                     .popover(isPresented: $showKeyboard, attachmentAnchor: .point(.bottom), arrowEdge: .top) {
-                        NumberField(amount: $buffer, onChange: { value in handleInput(value)})
+                        AmountPicker(amount: $buffer, onChange: { value in handleInput(value)})
                             .presentationCompactAdaptation(.popover)
                     }
                 }
@@ -43,7 +44,7 @@ struct AmountField: View {
                     Image(systemName: "plus")
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(.primary)
-                        .frame(width: 36, height: 36)
+                        .frame(width: 32, height: 32)
                         .background(.ultraThinMaterial)
                         .clipShape(Circle())
                 }

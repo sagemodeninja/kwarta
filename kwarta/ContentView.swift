@@ -10,23 +10,17 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext)
-    private var modelContext
+    private var context
     
     @Query var expenses: [Expense]
     @State private var isShowingAddForm: Bool = false
-    @State private var selectedExpenseID: UUID?
-    
-    init() {
-        // No manual initialization of expenses needed
-        _selectedExpenseID = State(initialValue: nil)
-    }
+    @State private var selectedExpenseId: UUID? = nil
     
     var body: some View {
         HStack(spacing: 0) {
             NavigationStack {
-                Text("Test \(expenses.count)")
                 VStack {
-                    List(selection: $selectedExpenseID) {
+                    List(selection: $selectedExpenseId) {
                         ForEach(expenses) { expense in
                             Text(expense.title)
                                 .tag(expense.id)
@@ -34,36 +28,30 @@ struct ContentView: View {
                     }
                 }
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
+                    ToolbarItem(placement: .topBarTrailing) {
                         Button("New", systemImage: "plus") {
                             isShowingAddForm.toggle()
                         }
                         .popover(isPresented: $isShowingAddForm) {
-                            AddExpenseForm(isPresented: $isShowingAddForm) { newExpense in
-                                modelContext.insert(newExpense)
+                            AddExpenseForm(isPresented: $isShowingAddForm) { expense in
+                                addExpense(expense)
                             }
                         }
                     }
                 }
+                .navigationTitle("Expenses")
+                .navigationBarTitleDisplayMode(.inline)
             }
-            Rectangle()
-                .frame(width: 1)
-                .foregroundStyle(.separator)
-            HStack(alignment: .top) {
-                VStack {
-                    if let selected = expenses.first(where: { $0.id == selectedExpenseID }) {
-                        Text(selected.title)
-                    } else {
-                        Text("No expense selected")
-                    }
-                }
-                .frame(width: 300)
-            }
-            .frame(maxHeight: .infinity)
-            .background(.ultraThinMaterial)
-            .padding(.vertical)
+            
+            let selected = expenses.first(where: { $0.id == selectedExpenseId })
+            ExpensePanel(expense: selected)
         }
         .ignoresSafeArea(edges: .vertical)
+    }
+    
+    private func addExpense(_ expense: Expense) {
+        context.insert(expense)
+        try! context.save()
     }
 }
 

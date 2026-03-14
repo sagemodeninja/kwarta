@@ -7,6 +7,7 @@ struct AddExpenseForm: View {
     @State private var title: String = ""
     @State private var amount: Double = 0.00
     @State private var frequency: ExpenseFrequency = .monthly
+    @State private var every: [Int] = []
     @State private var isSidebarPopoverPresented = false
     
     var body: some View {
@@ -23,7 +24,7 @@ struct AddExpenseForm: View {
                                 Text(type.rawValue).tag(type)
                             }
                         }
-                        MonthPicker(onInput: { _ in })
+                        MonthlyField(selection: $every, onInput: { _ in })
                     }
                 }
                 .scrollContentBackground(.hidden)
@@ -39,7 +40,7 @@ struct AddExpenseForm: View {
                             title: title,
                             amount: amount,
                             frequency: frequency,
-                            every: [31]
+                            every: every
                         )
                         onConfirm(expense)
                         isPresented = false

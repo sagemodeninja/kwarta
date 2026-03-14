@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct NumberField : View {
+struct AmountPicker : View {
     @Binding var amount: String
     var onChange: ((String) -> Void)? = nil
     
@@ -90,5 +90,5 @@ struct NumberField : View {
 }
 
 #Preview {
-    NumberField(amount: .constant(""))
+    AmountPicker(amount: .constant(""))
 }
